@@ -95,7 +95,9 @@ dependencies {
 spotless {
     kotlin {
         target("src/**/*.kt")
+        // Reason: composables are PascalCase by Compose convention
         ktlint(libs.versions.ktlint.get())
+            .editorConfigOverride(mapOf("ktlint_function_naming_ignore_when_annotated_with" to "Composable"))
     }
     kotlinGradle {
         target("*.gradle.kts")
